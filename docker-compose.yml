@@ -1,0 +1,19 @@
+services:
+  nginx:
+    build:
+      context: .
+      dockerfile: nginx/Dockerfile
+    ports:
+      - "8080:80"
+    depends_on:
+      - app
+    networks:
+      - webnet
+
+  app:
+    build: ./app
+    networks:
+      - webnet
+
+networks:
+  webnet:
