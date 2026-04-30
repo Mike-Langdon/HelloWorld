@@ -55,7 +55,8 @@ Host (Docker only)
 
 **File layout:**
 ```
-public/          Static assets served by Nginx
+public/          Static HTML served by Nginx
+media/           Static media assets (images) served by Nginx
 nginx/           Nginx Dockerfile + nginx.conf
 app/             Node.js/TypeScript source + Dockerfile
 docker-compose.yml
