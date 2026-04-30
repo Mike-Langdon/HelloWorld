@@ -1,0 +1,6 @@
+.kangentic/
+.claude/settings.local.json
+kangentic.local.json
+node_modules/
+dist/
+*.log
