@@ -1,19 +1,36 @@
 services:
-  nginx:
+  nginx-dev:
     build:
       context: .
       dockerfile: nginx/Dockerfile
     ports:
       - "8080:80"
     depends_on:
-      - app
+      - app-dev
     networks:
-      - webnet
+      - webnet-dev
 
-  app:
+  app-dev:
     build: ./app
     networks:
-      - webnet
+      - webnet-dev
+
+  nginx-main:
+    build:
+      context: ./tmp/main-checkout
+      dockerfile: nginx/Dockerfile
+    ports:
+      - "8081:80"
+    depends_on:
+      - app-main
+    networks:
+      - webnet-main
+
+  app-main:
+    build: ./tmp/main-checkout/app
+    networks:
+      - webnet-main
 
 networks:
-  webnet:
+  webnet-dev:
+  webnet-main:
